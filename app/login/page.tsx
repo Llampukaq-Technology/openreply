@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { EMAIL_PROVIDER_ID, signIn } from "@/lib/auth";
+import { EMAIL_PROVIDER_ID, auth, signIn } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { getCampaignTemplate } from "@/lib/templates/campaign-templates";
 import { DemoNotice } from "@/components/demo-notice";
@@ -60,6 +61,10 @@ export default async function LoginPage({
   }>;
 }) {
   const { t } = await getI18n();
+  const session = await auth();
+  if (session?.user?.id) {
+    redirect("/dashboard");
+  }
 
   if (await isPublicDemoHost()) {
     return (
