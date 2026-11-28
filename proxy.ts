@@ -1,6 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/automations", "/logs", "/settings"];
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/automations",
+  "/logs",
+  "/members",
+  "/settings",
+];
 
 function hasSessionCookie(request: NextRequest): boolean {
   return (
@@ -31,6 +37,7 @@ export const config = {
     "/dashboard/:path*",
     "/automations/:path*",
     "/logs/:path*",
+    "/members/:path*",
     "/settings/:path*",
   ],
 };

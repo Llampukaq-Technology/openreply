@@ -18,11 +18,12 @@ import {
   ScrollText,
   Settings,
   UserRound,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
 const navItems: ReadonlyArray<{
-  label: "Dashboard" | "Overview" | "Inbox" | "Campaigns" | "DM Logs" | "Settings" | "Diagnostics";
+  label: "Dashboard" | "Overview" | "Inbox" | "Campaigns" | "DM Logs" | "Members" | "Settings" | "Diagnostics";
   href: string;
   icon: LucideIcon;
 }> = [
@@ -31,6 +32,7 @@ const navItems: ReadonlyArray<{
   { label: "Inbox", href: "/inbox", icon: Inbox },
   { label: "Campaigns", href: "/campaigns", icon: Megaphone },
   { label: "DM Logs", href: "/logs", icon: ScrollText },
+  { label: "Members", href: "/members", icon: Users },
   { label: "Settings", href: "/settings", icon: Settings },
   { label: "Diagnostics", href: "/diagnostics", icon: Activity },
 ];

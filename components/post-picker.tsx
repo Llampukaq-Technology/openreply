@@ -115,7 +115,14 @@ export default function PostPicker({
   if (error) {
     return (
       <div className="text-center py-8">
-        <p className="text-sm text-muted">{error === "Failed to load posts" ? t("Failed to load posts") : error}</p>
+        <p className="text-sm text-muted">
+          {error === "Failed to load posts"
+            ? t("Failed to load posts")
+            : // /api/instagram/posts answers in English when no account is linked.
+              error.startsWith("Instagram account not connected")
+              ? t("Instagram account not connected")
+              : error}
+        </p>
         <p className="text-xs text-zinc-500 mt-1">{t("Connect your Instagram account first")}</p>
       </div>
     );

@@ -646,7 +646,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder={t("e.g. YC referral")}
+            placeholder={t("E.g. YC referral")}
             className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-zinc-500 focus:border-accent/40 focus:outline-none"
             maxLength={100}
           />
@@ -673,7 +673,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
             checked={triggerScope === "specific"}
             onSelect={() => setTriggerScope("specific")}
           >
-            {t("a specific post or reel")}
+            {t("A specific post or reel")}
           </Radio>
           {triggerScope === "specific" && (
             <div className="rounded-lg border border-border p-2">
@@ -689,13 +689,13 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
             checked={triggerScope === "any"}
             onSelect={() => setTriggerScope("any")}
           >
-            {t("any post or reel")}
+            {t("Any post or reel")}
           </Radio>
           <Radio
             checked={triggerScope === "next"}
             onSelect={() => setTriggerScope("next")}
           >
-            {t("next post or reel")}
+            {t("Next post or reel")}
           </Radio>
         </Section>
 
@@ -704,7 +704,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
             checked={matchMode === "specific"}
             onSelect={() => setMatchMode("specific")}
           >
-            {t("a specific word or words")}
+            {t("A specific word or words")}
           </Radio>
           {matchMode === "specific" && (
             <div className="space-y-1">
@@ -721,11 +721,11 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
             checked={matchMode === "any"}
             onSelect={() => setMatchMode("any")}
           >
-            {t("any word")}
+            {t("Any word")}
           </Radio>
           <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2.5">
             <span className="text-sm text-foreground">
-              {t("also reply when someone DMs")}{" "}
+              {t("Also reply when someone DMs")}{" "}
               {matchMode === "any" ? t("anything") : t("these words")}
             </span>
             <Toggle
@@ -742,7 +742,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
           )}
           <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2.5">
             <span className="text-sm text-foreground">
-              {t("reply to their comments under the post")}
+              {t("Reply to their comments under the post")}
             </span>
             <Toggle
               on={publicReplyEnabled}
@@ -801,7 +801,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
         <Section title={t("They will get")}>
           <div className="rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-foreground">{t("an opening DM")}</span>
+              <span className="text-sm text-foreground">{t("An opening DM")}</span>
               <Toggle
                 on={openingDmEnabled}
                 onToggle={() => setOpeningDmEnabled(!openingDmEnabled)}
@@ -830,7 +830,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
           <div className="mt-3 rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <span className="text-sm text-foreground">
-                {t("a follow requirement first")}
+                {t("A follow requirement first")}
               </span>
               <Toggle
                 on={requireFollow}
@@ -864,7 +864,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
 
         <Section title={t("And then, they will get")}>
           <div className="rounded-lg border border-border p-3 space-y-2">
-            <span className="text-sm text-foreground">{t("a DM with a link")}</span>
+            <span className="text-sm text-foreground">{t("A DM with a link")}</span>
             <textarea
               value={dmMessage}
               onChange={(e) => setDmMessage(e.target.value)}
@@ -931,7 +931,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
           <div className="mt-3 rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <span className="text-sm text-foreground">
-                {t("a follow-up thank-you message")}
+                {t("A follow-up thank-you message")}
               </span>
               <Toggle
                 on={followUpEnabled}
