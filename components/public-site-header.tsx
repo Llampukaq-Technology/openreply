@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 
 interface PublicSiteHeaderProps {
   active?: "home" | "templates";
@@ -15,8 +16,9 @@ export default function PublicSiteHeader({ active }: PublicSiteHeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-background/85">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3" aria-label="OpenReply home">
-          <span className="text-lg font-bold text-white">OpenReply</span>
+        <Link href="/" className="flex items-center gap-3" aria-label="Commently home">
+          <BrandLogo size={28} />
+          <span className="text-lg font-bold text-white">Commently</span>
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">

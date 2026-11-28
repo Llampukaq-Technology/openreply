@@ -6,14 +6,14 @@ import TopBar from "@/components/top-bar";
 
 interface DashboardShellProps {
   children: React.ReactNode;
-  workspaceName: string;
+  userName: string | null;
   instagramUsername: string | null;
   instagramAccountCount: number;
 }
 
 export default function DashboardShell({
   children,
-  workspaceName,
+  userName,
   instagramUsername,
   instagramAccountCount,
 }: DashboardShellProps) {
@@ -26,7 +26,7 @@ export default function DashboardShell({
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
-        workspaceName={workspaceName}
+        userName={userName}
       />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">

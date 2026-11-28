@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 
 interface LegalShellProps {
   title: string;
@@ -18,7 +19,8 @@ export default function LegalShell({
       <header className="border-b border-border">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
           <Link href="/" className="flex items-center gap-3">
-            <span className="text-lg font-bold text-foreground">OpenReply</span>
+            <BrandLogo size={28} />
+            <span className="text-lg font-bold text-foreground">Commently</span>
           </Link>
           <Link
             href="/login"

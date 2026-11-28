@@ -3,35 +3,45 @@
 /**
  * Sidebar Navigation
  *
- * Text-only nav with active state and workspace section.
+ * User name on top, then the icon + text nav with active state.
  */
 
-import LanguageSwitcher from "@/components/language-switcher";
 import { useI18n } from "@/lib/i18n/provider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  Activity,
+  ChartColumn,
+  Inbox,
+  LayoutDashboard,
+  Megaphone,
+  ScrollText,
+  Settings,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
 
-const navItems = [
-  { label: "Dashboard", href: "/dashboard" },
-  { label: "Overview", href: "/overview" },
-  { label: "Inbox", href: "/inbox" },
-  { label: "Campaigns", href: "/campaigns" },
-  { label: "DM Logs", href: "/logs" },
-  { label: "Settings", href: "/settings" },
-  { label: "Diagnostics", href: "/diagnostics" },
-] as const;
+const navItems: ReadonlyArray<{
+  label: "Dashboard" | "Overview" | "Inbox" | "Campaigns" | "DM Logs" | "Settings" | "Diagnostics";
+  href: string;
+  icon: LucideIcon;
+}> = [
+  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Overview", href: "/overview", icon: ChartColumn },
+  { label: "Inbox", href: "/inbox", icon: Inbox },
+  { label: "Campaigns", href: "/campaigns", icon: Megaphone },
+  { label: "DM Logs", href: "/logs", icon: ScrollText },
+  { label: "Settings", href: "/settings", icon: Settings },
+  { label: "Diagnostics", href: "/diagnostics", icon: Activity },
+];
 
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
-  workspaceName: string;
+  userName: string | null;
 }
 
-export default function Sidebar({
-  isOpen,
-  onClose,
-  workspaceName,
-}: SidebarProps) {
+export default function Sidebar({ isOpen, onClose, userName }: SidebarProps) {
   const { t } = useI18n();
   const pathname = usePathname();
 
@@ -54,13 +64,30 @@ export default function Sidebar({
         `}
       >
         {/* Same reason as the top bar: the drawer is full height, so the
-            wordmark would otherwise land under the status bar. */}
+            name would otherwise land under the status bar. */}
         <div
-          className="px-6 py-5 border-b border-border"
-          style={{ paddingTop: "calc(1.25rem + env(safe-area-inset-top))" }}
+          className="px-4 py-4 border-b border-border"
+          style={{ paddingTop: "calc(1rem + env(safe-area-inset-top))" }}
         >
-          <Link href="/dashboard" className="text-base font-semibold">
-            OpenReply
+          <Link
+            href="/settings"
+            onClick={onClose}
+            className="flex min-w-0 items-center gap-3 rounded px-2 py-1.5 hover:bg-surface-hover"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+              {userName ? (
+                userName.charAt(0).toUpperCase()
+              ) : (
+                <UserRound className="h-4 w-4" aria-hidden="true" />
+              )}
+            </span>
+            <span
+              className={`truncate text-base font-semibold ${
+                userName ? "text-foreground" : "text-muted"
+              }`}
+            >
+              {userName ?? t("Add your name")}
+            </span>
           </Link>
         </div>
 
@@ -68,6 +95,7 @@ export default function Sidebar({
           {navItems.map((item) => {
             const isActive =
               pathname === item.href || pathname.startsWith(item.href + "/");
+            const Icon = item.icon;
             return (
               <Link
                 key={item.href}
@@ -75,7 +103,7 @@ export default function Sidebar({
                 onClick={onClose}
                 aria-current={isActive ? "page" : undefined}
                 className={`
-                  block px-3 py-2.5 rounded text-sm
+                  flex items-center gap-3 px-3 py-2.5 rounded text-sm
                   ${
                     isActive
                       ? "bg-surface-hover text-foreground font-medium"
@@ -83,17 +111,12 @@ export default function Sidebar({
                   }
                 `}
               >
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {t(item.label)}
               </Link>
             );
           })}
         </nav>
-
-        <div className="px-5 py-4 border-t border-border">
-          <div className="mb-4"><LanguageSwitcher /></div>
-          <p className="text-sm text-foreground truncate">{workspaceName}</p>
-          <p className="text-xs text-muted">{t("Self-hosted")}</p>
-        </div>
       </aside>
     </>
   );

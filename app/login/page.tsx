@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { EMAIL_PROVIDER_ID, auth, signIn } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
@@ -6,12 +7,12 @@ import { getCampaignTemplate } from "@/lib/templates/campaign-templates";
 import { DemoNotice } from "@/components/demo-notice";
 import { isPublicDemoHost } from "@/lib/env";
 
-const LLAMPUKAQ_URL = "https://llampuakaq.com";
+const LLAMPUKAQ_URL = "https://llampukaq.com";
 
 export async function generateMetadata() {
   const { t } = await getI18n();
   return {
-    title: t("Login - OpenReply"),
+    title: t("Login - Commently"),
     description: t("Sign in to manage Instagram comment-to-DM campaigns."),
   };
 }
@@ -19,8 +20,13 @@ export async function generateMetadata() {
 function BrandLockup({ centered = false }: { centered?: boolean }) {
   return (
     <div className={centered ? "text-center" : "text-left"}>
-      <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-        OpenReply
+      <h1
+        className={`flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground ${
+          centered ? "justify-center" : ""
+        }`}
+      >
+        <BrandLogo size={32} />
+        Commently
       </h1>
       <a
         href={LLAMPUKAQ_URL}
@@ -136,7 +142,7 @@ export default async function LoginPage({
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted">
             {t(
-              "Someone comments your keyword on a post or reel and OpenReply sends them the link by DM instantly."
+              "Someone comments your keyword on a post or reel and Commently sends them the link by DM instantly."
             )}
           </p>
           <ul className="mt-10 space-y-5">
@@ -160,7 +166,7 @@ export default async function LoginPage({
             rel="noopener noreferrer"
             className="underline underline-offset-2 transition-colors hover:text-foreground"
           >
-            llampuakaq.com
+            llampukaq.com
           </a>
         </p>
       </aside>

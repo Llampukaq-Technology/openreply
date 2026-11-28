@@ -1,12 +1,13 @@
 import { getI18n } from "@/lib/i18n/server";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 
-const LLAMPUKAQ_URL = "https://llampuakaq.com";
+const LLAMPUKAQ_URL = "https://llampukaq.com";
 
 export async function generateMetadata() {
   const { t } = await getI18n();
   return {
-    title: t("Check your email - OpenReply"),
+    title: t("Check your email - Commently"),
     description: t("A sign-in link was sent to your email."),
   };
 }
@@ -17,7 +18,10 @@ export default async function VerifyRequestPage() {
     <div className="min-h-screen flex items-center justify-center px-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-semibold text-foreground">OpenReply</h1>
+          <h1 className="flex items-center justify-center gap-2.5 text-2xl font-semibold text-foreground">
+            <BrandLogo size={32} />
+            Commently
+          </h1>
           <a
             href={LLAMPUKAQ_URL}
             target="_blank"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./landing.css";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import localFont from "next/font/local";
 import { DemoNotice } from "@/components/demo-notice";
 
@@ -9,10 +10,10 @@ const geist = localFont({
   display: "swap",
   weight: "100 900",
 });
-const LLAMPUKAQ_URL = "https://llampuakaq.com";
+const LLAMPUKAQ_URL = "https://llampukaq.com";
 
 export const metadata: Metadata = {
-  title: "OpenReply by LLampukaq - Automatización de comentarios a DM en Instagram",
+  title: "Commently by LLampukaq - Automatización de comentarios a DM en Instagram",
   description:
     "Convierte los comentarios con palabras clave en Instagram en respuestas privadas automáticas. By LLampukaq.",
 };
@@ -25,7 +26,7 @@ function ReplyPreview() {
     >
       <div className="or-preview-top">
         <span className="or-wordmark">
-          OpenReply<span aria-hidden="true">↗</span>
+          Commently<span aria-hidden="true">↗</span>
         </span>
         <span className="or-mono">Vista previa de campaña</span>
       </div>
@@ -97,7 +98,7 @@ const steps = [
     "Elige una publicación o reel, añade palabras clave y escribe la respuesta privada. Si lo necesitas, añade una respuesta pública o botones con enlaces rastreados.",
   ],
   [
-    "OpenReply hace el resto",
+    "Commently hace el resto",
     "Los eventos entrantes activan tus campañas. Un worker en segundo plano pone en cola, limita y registra cada envío, con reintentos y conciliación de comentarios.",
   ],
 ];
@@ -112,7 +113,7 @@ const features = [
   ],
   [
     "Bandeja de entrada",
-    "Lee conversaciones y responde desde OpenReply, dentro de la ventana de mensajería de Instagram.",
+    "Lee conversaciones y responde desde Commently, dentro de la ventana de mensajería de Instagram.",
   ],
   [
     "Registros de entrega",
@@ -133,9 +134,10 @@ export default function Home() {
             <a
               className="or-wordmark"
               href="#top"
-              aria-label="OpenReply, inicio"
+              aria-label="Commently, inicio"
             >
-              OpenReply
+              <BrandLogo size={30} />
+              Commently
             </a>
             <a
               className="or-byline"
@@ -169,7 +171,7 @@ export default function Home() {
             </h1>
             <p className="or-lead">
               Alguien comenta una palabra clave en tu publicación o reel y
-              OpenReply le envía un DM automáticamente.
+              Commently le envía un DM automáticamente.
             </p>
             <div className="or-actions">
               <a className="or-button or-button-primary" href="/login">
@@ -272,7 +274,8 @@ export default function Home() {
           <div className="or-footer-top">
             <div>
               <Link href="/" className="or-wordmark">
-                OpenReply
+                <BrandLogo size={28} />
+                Commently
               </Link>
               <p>
                 Automatización de comentarios a DM en Instagram.{" "}

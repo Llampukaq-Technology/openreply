@@ -3,8 +3,8 @@
 import LanguageSwitcher from "@/components/language-switcher";
 import { useI18n } from "@/lib/i18n/provider";
 import { Suspense, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { AccountOption } from "@/components/account-select";
-import { ZernioConnection } from "@/components/zernio-connection";
 import { InstagramConnectNotice } from "@/components/instagram-connect-notice";
 
 interface SettingsData {
@@ -60,15 +60,22 @@ export default function SettingsPage() {
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<"ADMIN" | "MEMBER">("MEMBER");
   const [memberError, setMemberError] = useState<string | null>(null);
+  const router = useRouter();
+  const [profileName, setProfileName] = useState("");
+  const [profileStatus, setProfileStatus] = useState<"saved" | "error" | null>(
+    null
+  );
 
   useEffect(() => {
     Promise.all([
       fetch("/api/dashboard/stats").then((res) => res.json()),
       fetch("/api/workspace/members").then((res) => res.json()),
+      fetch("/api/profile").then((res) => res.json()),
     ])
-      .then(([statsPayload, membersPayload]) => {
+      .then(([statsPayload, membersPayload, profilePayload]) => {
         if (statsPayload.success) setData(statsPayload.data);
         if (membersPayload.success) setMembersData(membersPayload.data);
+        if (profilePayload.success) setProfileName(profilePayload.data?.name ?? "");
       })
       .finally(() => setLoading(false));
   }, []);
@@ -77,6 +84,32 @@ export default function SettingsPage() {
     const res = await fetch("/api/workspace/members");
     const payload = await res.json();
     if (payload.success) setMembersData(payload.data);
+  }
+
+  async function saveProfile(event: React.FormEvent) {
+    event.preventDefault();
+    setProfileStatus(null);
+    setBusy("profile");
+    try {
+      const res = await fetch("/api/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: profileName }),
+      });
+      const payload = await res.json();
+      if (payload.success) {
+        setProfileName(payload.data.name ?? "");
+        setProfileStatus("saved");
+        // Re-renders the dashboard layout so the sidebar shows the new name.
+        router.refresh();
+      } else {
+        setProfileStatus("error");
+      }
+    } catch {
+      setProfileStatus("error");
+    } finally {
+      setBusy(null);
+    }
   }
 
   async function disconnectInstagram(instagramAccountId: string) {
@@ -141,13 +174,52 @@ export default function SettingsPage() {
         <InstagramConnectNotice />
       </Suspense>
 
+      <section className="panel rounded p-4 sm:p-6">
+        <h2 className="text-base font-semibold mb-4">{t("Profile")}</h2>
+        <form onSubmit={saveProfile} className="space-y-3">
+          <label htmlFor="profile-name" className="block text-sm font-medium text-foreground">
+            {t("Your name")}
+          </label>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <input
+              id="profile-name"
+              type="text"
+              autoComplete="name"
+              maxLength={80}
+              value={profileName}
+              onChange={(event) => {
+                setProfileName(event.target.value);
+                setProfileStatus(null);
+              }}
+              required
+              className="min-w-0 flex-1 rounded border border-border bg-surface px-4 py-2 text-sm text-foreground outline-none transition-colors focus:border-accent/40"
+            />
+            <button
+              type="submit"
+              disabled={busy === "profile" || !profileName.trim()}
+              className="rounded bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-50"
+            >
+              {busy === "profile" ? t("Saving…") : t("Save name")}
+            </button>
+          </div>
+          <p
+            role={profileStatus === "error" ? "alert" : undefined}
+            className={`text-sm ${profileStatus === "error" ? "text-error" : profileStatus === "saved" ? "text-success" : "text-muted"}`}
+          >
+            {profileStatus === "saved"
+              ? t("Name saved.")
+              : profileStatus === "error"
+                ? t("Could not save your name.")
+                : t("Shown at the top of the sidebar.")}
+          </p>
+        </form>
+      </section>
+
       <section className="panel rounded p-4 sm:p-6 space-y-3">
         <h2 className="text-base font-semibold">{t("Interface language")}</h2>
         <LanguageSwitcher />
         <p className="text-sm text-muted">{t("Saved in this browser. Campaign messages stay unchanged.")}</p>
       </section>
-
-      <ZernioConnection canManage={canManageMembers} />
 
       <section className="panel rounded p-4 sm:p-6">
         <h2 className="text-base font-semibold mb-6">{t("Instagram Connection")}</h2>
