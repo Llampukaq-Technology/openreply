@@ -552,6 +552,13 @@ export default function CampaignsPage() {
                         onClick={() => setMenuOpenId(null)}
                       />
                       <div className="absolute right-0 z-20 mt-1 w-36 overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
+                        <Link
+                          href={`/campaigns/${auto.id}/edit`}
+                          onClick={() => setMenuOpenId(null)}
+                          className="block w-full px-3 py-2 text-left text-sm text-foreground hover:bg-surface-hover"
+                        >
+                          {t("Edit")}
+                        </Link>
                         <button
                           onClick={() => void duplicateAutomation(auto.id)}
                           className="block w-full px-3 py-2 text-left text-sm text-foreground hover:bg-surface-hover"

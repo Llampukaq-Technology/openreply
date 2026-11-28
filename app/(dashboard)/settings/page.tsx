@@ -229,7 +229,7 @@ export default function SettingsPage() {
             href="/api/instagram/connect"
             className="px-4 py-2 rounded text-sm font-medium transition-colors bg-accent text-white hover:bg-accent-hover"
           >
-            {t("Connect using your own Meta app")}
+            {t("Connect Instagram account")}
           </a>
         </div>
       </section>
