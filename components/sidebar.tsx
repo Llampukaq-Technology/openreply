@@ -3,9 +3,11 @@
 /**
  * Sidebar Navigation
  *
- * User name on top, then the icon + text nav with active state.
+ * User name on top (opens the account menu with "Sign out"), then the
+ * icon + text nav with active state.
  */
 
+import AccountMenu from "@/components/account-menu";
 import { useI18n } from "@/lib/i18n/provider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,7 +19,6 @@ import {
   Megaphone,
   ScrollText,
   Settings,
-  UserRound,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -71,26 +72,7 @@ export default function Sidebar({ isOpen, onClose, userName }: SidebarProps) {
           className="px-4 py-4 border-b border-border"
           style={{ paddingTop: "calc(1rem + env(safe-area-inset-top))" }}
         >
-          <Link
-            href="/settings"
-            onClick={onClose}
-            className="flex min-w-0 items-center gap-3 rounded px-2 py-1.5 hover:bg-surface-hover"
-          >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
-              {userName ? (
-                userName.charAt(0).toUpperCase()
-              ) : (
-                <UserRound className="h-4 w-4" aria-hidden="true" />
-              )}
-            </span>
-            <span
-              className={`truncate text-base font-semibold ${
-                userName ? "text-foreground" : "text-muted"
-              }`}
-            >
-              {userName ?? t("Add your name")}
-            </span>
-          </Link>
+          <AccountMenu userName={userName} onNavigate={onClose} />
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
