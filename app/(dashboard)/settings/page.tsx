@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AccountOption } from "@/components/account-select";
 import { InstagramConnectNotice } from "@/components/instagram-connect-notice";
+import PasswordSettings from "@/components/password-settings";
 
 interface SettingsData {
   workspace: {
@@ -35,6 +36,7 @@ export default function SettingsPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const router = useRouter();
   const [profileName, setProfileName] = useState("");
+  const [hasPassword, setHasPassword] = useState(false);
   const [profileStatus, setProfileStatus] = useState<"saved" | "error" | null>(
     null
   );
@@ -46,7 +48,10 @@ export default function SettingsPage() {
     ])
       .then(([statsPayload, profilePayload]) => {
         if (statsPayload.success) setData(statsPayload.data);
-        if (profilePayload.success) setProfileName(profilePayload.data?.name ?? "");
+        if (profilePayload.success) {
+          setProfileName(profilePayload.data?.name ?? "");
+          setHasPassword(Boolean(profilePayload.data?.hasPassword));
+        }
       })
       .finally(() => setLoading(false));
   }, []);
@@ -145,6 +150,7 @@ export default function SettingsPage() {
                 : t("Shown at the top of the sidebar.")}
           </p>
         </form>
+        <PasswordSettings initialHasPassword={hasPassword} />
       </section>
 
       <section className="panel rounded p-4 sm:p-6 space-y-3">

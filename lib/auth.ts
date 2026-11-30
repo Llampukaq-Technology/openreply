@@ -5,6 +5,7 @@ import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/lib/db/client";
 import { ensureWorkspaceForUser, getPrimaryWorkspace } from "@/lib/workspace";
 import { isEmailAllowedToSignIn } from "@/lib/env";
+import { SESSION_MAX_AGE_SECONDS } from "@/lib/user-session";
 
 type AdapterPrismaClient = Parameters<typeof PrismaAdapter>[0];
 
@@ -56,6 +57,9 @@ export const authConfig = {
   },
   session: {
     strategy: "database",
+    // Password sign-in (lib/user-session.ts) creates sessions with this same
+    // lifetime. Each visit extends it, at most once a day (Auth.js updateAge).
+    maxAge: SESSION_MAX_AGE_SECONDS,
   },
   trustHost: true,
   secret: process.env.NEXTAUTH_SECRET,

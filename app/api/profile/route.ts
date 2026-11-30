@@ -20,10 +20,18 @@ export async function GET() {
 
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { name: true, email: true },
+    select: { name: true, email: true, passwordHash: true },
   });
 
-  return NextResponse.json({ success: true, data: user });
+  // Only whether a password exists ever leaves the server, never the hash.
+  return NextResponse.json({
+    success: true,
+    data: user && {
+      name: user.name,
+      email: user.email,
+      hasPassword: Boolean(user.passwordHash),
+    },
+  });
 }
 
 export async function PATCH(request: NextRequest) {

@@ -4,7 +4,6 @@ import {
   Hash,
   Inbox,
   Link2,
-  Mail,
   MailCheck,
   MessageCircle,
   Send,
@@ -18,7 +17,8 @@ import { BrandLogo } from "@/components/brand-logo";
 import { DemoNotice } from "@/components/demo-notice";
 import KeywordRotator from "@/components/keyword-rotator";
 import LocaleToggle from "@/components/locale-toggle";
-import { EMAIL_PROVIDER_ID, auth, signIn } from "@/lib/auth";
+import LoginForm from "./login-form";
+import { auth } from "@/lib/auth";
 import { isPublicDemoHost } from "@/lib/env";
 import type { Locale, StaticMessageKey } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n/server";
@@ -102,20 +102,14 @@ export default async function LoginPage({
     : null;
   const callbackUrl = params.callbackUrl ?? templateCallbackUrl ?? "/dashboard";
 
-  async function sendMagicLink(formData: FormData) {
-    "use server";
-    await signIn(EMAIL_PROVIDER_ID, {
-      email: String(formData.get("email") ?? ""),
-      redirectTo: callbackUrl,
-    });
-  }
-
   return (
     // On desktop each half scrolls on its own, so the long showcase never pushes
     // the form below the fold.
     <div className="grid min-h-dvh lg:h-dvh lg:grid-cols-2 lg:overflow-hidden">
       {/* Left: sign in */}
-      <main className="flex flex-col px-6 py-8 sm:px-12 lg:overflow-y-auto lg:px-16">
+      {/* Sized to fit a laptop screen (720px tall) without scrolling, even with
+          an error showing; overflow-y-auto is only a fallback for tinier ones. */}
+      <main className="flex flex-col px-6 py-6 sm:px-12 lg:overflow-y-auto lg:px-16">
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
           <header className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
@@ -127,7 +121,7 @@ export default async function LoginPage({
             <LocaleToggle />
           </header>
 
-          <div className="flex flex-1 flex-col justify-center py-12">
+          <div className="flex flex-1 flex-col justify-center py-8">
             {isDemoHost ? (
               <>
                 <h1 className="text-3xl font-semibold tracking-tight text-foreground">
@@ -175,7 +169,7 @@ export default async function LoginPage({
                 <h1 className="text-3xl font-semibold tracking-tight text-foreground">
                   {selectedTemplate ? t("Almost there") : t("Welcome back")}
                 </h1>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   {selectedTemplate
                     ? t("Sign in to use the {name} template.", {
                         name: selectedTemplate.title,
@@ -183,38 +177,9 @@ export default async function LoginPage({
                     : t("Sign in to manage your Instagram campaigns on Commently.")}
                 </p>
 
-                <form action={sendMagicLink} className="mt-8 space-y-5">
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="email"
-                      className="block text-sm font-medium text-foreground"
-                    >
-                      {t("Work email")}
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      placeholder={t("example@companyname.com")}
-                      className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-zinc-400 transition-colors focus:border-accent/50 focus:outline-none"
-                    />
-                  </div>
+                <LoginForm callbackUrl={callbackUrl} />
 
-                  <button
-                    type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-                  >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    {t("Email me a magic link")}
-                  </button>
-                  <p className="text-center text-xs text-muted">
-                    {t("No passwords: we send you a single-use link.")}
-                  </p>
-                </form>
-
-                <div className="mt-8 rounded-lg border border-border bg-surface px-5 py-4">
+                <div className="mt-6 rounded-lg border border-border bg-surface px-4 py-3">
                   <p className="text-sm text-muted">{t("Don't have a subscription?")}</p>
                   <a
                     href={MEMBERSHIP_URL}
@@ -230,17 +195,6 @@ export default async function LoginPage({
             )}
           </div>
 
-          <footer className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <p>{t("By continuing you accept the Terms and the Privacy Policy.")}</p>
-            <a
-              href={LLAMPUKAQ_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium transition-colors hover:text-foreground"
-            >
-              by LLampukaq <span aria-hidden="true">↗</span>
-            </a>
-          </footer>
         </div>
       </main>
 
