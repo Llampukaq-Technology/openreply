@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/provider";
 
 
@@ -8,7 +9,7 @@ import { useI18n } from "@/lib/i18n/provider";
 /**
  * Campaign Preview
  *
- * Fixed-size iPhone 17 Pro mockup that simulates how a campaign appears on
+ * iPhone 17 Pro mockup (scaled down to fit short screens) that simulates how a campaign appears on
  * Instagram across three screens (Post, Comments, DM). Every screen renders in
  * the identical frame so switching tabs never resizes the phone.
  */
@@ -46,6 +47,14 @@ interface CampaignPreviewProps {
 }
 
 const SAMPLE_USER = "username";
+
+// Natural height of the phone: 640px screen + 9px bezel + 3px rim, top and bottom.
+const PHONE_HEIGHT = 664;
+// Below this the mockup's text gets too small to read.
+const MIN_PHONE_SCALE = 0.6;
+// Space kept above and below the preview: the builder's sticky top-6 offset
+// plus the same again at the bottom, and the gap between switcher and phone.
+const VERTICAL_SPACE = 24 + 24 + 16;
 
 /* ----------------------------- icons ----------------------------- */
 
@@ -496,8 +505,50 @@ export default function CampaignPreview(props: CampaignPreviewProps) {
   const activeTab: PreviewTab =
     tab === "dmTrigger" && !props.dmTriggerEnabled ? "dm" : tab;
 
+  // Shrink the phone so it and the switcher fit on screen together: the
+  // builder keeps the preview sticky, and on a short laptop screen the full
+  // 664px phone pushed the switcher out of view. zoom (not transform) so the
+  // layout box shrinks too.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    // The dashboard scrolls inside <main>, not the window.
+    const viewport = root.closest("main") ?? document.documentElement;
+    const fit = () => {
+      const tabsHeight = tabsRef.current?.offsetHeight ?? 0;
+      const available = viewport.clientHeight - VERTICAL_SPACE - tabsHeight;
+      setScale(Math.min(1, Math.max(MIN_PHONE_SCALE, available / PHONE_HEIGHT)));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="flex flex-col items-center gap-5">
+    <div ref={rootRef} className="flex flex-col items-center gap-4">
+      <div ref={tabsRef} className="inline-flex rounded-full bg-surface p-1">
+        {tabs.map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => onTabChange(t.key)}
+            className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
+              activeTab === t.key
+                ? "bg-background font-medium text-foreground ring-1 ring-accent/40"
+                : "text-muted hover:text-foreground"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="max-w-full" style={{ zoom: scale }}>
       <Phone>
         {activeTab === "post" && (
           <PostScreen
@@ -561,22 +612,6 @@ export default function CampaignPreview(props: CampaignPreviewProps) {
           />
         )}
       </Phone>
-
-      <div className="inline-flex rounded-full bg-surface p-1">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => onTabChange(t.key)}
-            className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
-              activeTab === t.key
-                ? "bg-background font-medium text-foreground ring-1 ring-accent/40"
-                : "text-muted hover:text-foreground"
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
       </div>
     </div>
   );
